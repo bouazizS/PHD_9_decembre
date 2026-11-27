@@ -593,11 +593,11 @@ const SECTIONS={A:"Context and motivation",B:"Problem statement and related work
 // Five-part plan: Problem+RL framework and SWARM+Evaluation are merged.
 // Each section maps to exactly one part; the footer map lights up the current part.
 const PARTS=[
-  {label:"Context",               short:"Context",            secs:["A"]},
-  {label:"Problem & RL framework",short:"Problem & framework",secs:["B","C"]},
-  {label:"Generalisation",        short:"Generalisation",     secs:["D"]},
-  {label:"SWARM & evaluation",    short:"SWARM & results",    secs:["E","F"]},
-  {label:"Conclusion",            short:"Conclusion",         secs:["G"]}
+  {label:"The challenge",             short:"Challenge",          secs:["A"]},
+  {label:"Scheduling and learning",   short:"Scheduling & RL",    secs:["B","C"]},
+  {label:"Limits of a shared policy",  short:"Shared policy",      secs:["D"]},
+  {label:"SWARM and its evaluation",  short:"SWARM & results",    secs:["E","F"]},
+  {label:"Conclusions and outlook",   short:"Outlook",            secs:["G"]}
 ];
 const PART_OF={}; PARTS.forEach((p,i)=>p.secs.forEach(s=>PART_OF[s]=i+1));
 const PART_FIRST=new Set(PARTS.map(p=>p.secs[0]));
@@ -714,7 +714,7 @@ const SLIDES=[
  title:"The thesis tests a diagnosis, a design, and its evidence", notes:`Temps cible : 0:40.\nVoici le fil narratif. [Clic] Nous rencontrons Morphe et son problème. [Clic] Nous lui apprenons à ordonnancer, puis nous le confrontons à des workflows et des machines différents. Nous examinons les limites d'une politique partagée. [Clic] SWARM combine ensuite plusieurs têtes indépendantes et un routeur. [Clic] Enfin, nous évaluons la méthode sur des contextes inconnus, des échelles plus grandes, des pannes et des traces.`},
 {sec:"A",anim:"news",time:80,part:1,refs:["iea","iea26","ademe","france3","euronews","jansen"],
  title:"Data centres are now a public issue, not only a technical figure",
- notes:`Temps cible : 1:20.\n[Clic] Comparer la consommation électrique annuelle de quelques pays. [Clic] En 2025, les centres de données consomment 485 TWh, déjà plus que la France. [Clic] En 2030, le scénario de base de l'AIE prévoit environ 950 TWh, soit autant que le Japon. [Clic] Traduire ces valeurs en équivalents de consommation des foyers. [Clic] L'enjeu dépasse le coût et la disponibilité de l'électricité : sa production peut aussi émettre du CO₂, selon le mix électrique. [Clics] La presse et la recherche montrent que cette croissance soulève des questions pour la société. [Clic] Peut-on réduire la consommation énergétique du même travail grâce à un meilleur ordonnancement ?`},
+ notes:`Temps cible : 1:20.\n[Clic] Comparer la consommation électrique annuelle de quelques pays. [Clic] En 2025, les centres de données consomment 485 TWh, déjà plus que la France. [Clic] En 2030, le scénario de base de l'AIE prévoit environ 950 TWh, soit autant que le Japon. [Clic] Traduire ces valeurs en équivalents de consommation des foyers. [Clic] L'enjeu dépasse le coût et la disponibilité de l'électricité : sa production peut aussi émettre du CO₂, selon le mix électrique. [Clics] La presse et la recherche montrent que cette croissance soulève des questions pour la société. [Clic] Comment réduire l'empreinte énergétique du calcul ? Transition : identifier les postes de consommation et les leviers sur lesquels agir.`},
 {sec:"A",anim:"energy",time:50,part:1,refs:["iea"],
  title:"Scheduling acts on the server share of data-centre energy",
  notes:`Temps cible : 0:50.\n[Clic 1] Répartition indicative de l'électricité consommée par un centre de données : serveurs, refroidissement et alimentation, stockage et réseau. [Clic 2] Pour agir sur la consommation des serveurs, plusieurs leviers existent : l'ordonnancement, le packing et le DVFS. Ces leviers ne sont pas des parts de consommation. [Clic 3] Cette thèse se concentre sur l'ordonnancement : elle décide où et quand exécuter les tâches, avec un pool et des vitesses de VM donnés. Le packing et le DVFS sont hors périmètre. Transition : présenter le plan de la soutenance.`},
@@ -737,7 +737,7 @@ const SLIDES=[
  title:"A bi-objective optimisation problem",
  sub:"Makespan and dynamic energy, normalised by two greedy references and weighted with α = 0.5",
  take:"J = 0.5·NER + 0.5·NMR is the single cost to minimise.",
- notes:`Temps cible : 1:50.\nCe slide annonce les deux objectifs et construit la fonction de coût. [Clic 0] Un ordonnancement décide quelle tâche tourne sur quelle VM, et quand. Chaque barre est une tâche : sa largeur est sa durée, sa hauteur est la puissance supplémentaire de la VM. VM1 est rapide mais gourmande, VM3 est sobre mais n'accepte que les petites tâches. [Clic 1] Premier objectif, le makespan : l'instant où la dernière tâche se termine, ici 7 secondes. [Clic 2] Deuxième objectif, l'énergie dynamique : puissance fois durée, donc l'aire des barres, ici 340 joules. [Clic 3] On ne peut pas additionner des secondes et des joules. On compare donc chaque critère à une référence simple, calculée sur le même workflow et les mêmes machines. Pour le temps, Greedy ECT place chaque tâche là où elle finit le plus tôt. Il charge la VM rapide : 6 secondes, mais 400 joules. Son makespan sert de référence de temps. [Clic 4] Pour l'énergie, Greedy Energy place chaque tâche là où elle consomme le moins. Il évite VM1 : 260 joules, mais 12 secondes. Son énergie sert de référence d'énergie. Ces deux références montrent le conflit : rapide coûte de l'énergie, sobre coûte du temps. [Clic 5] Retour à notre ordonnancement. NMR = 7 / 6 = 1,17 et NER = 340 / 260 = 1,31. On combine : J = 0,5 NER + 0,5 NMR = 1,24. Les deux objectifs pèsent autant. Greedy ECT obtient 1,27 et Greedy Energy 1,50 : notre ordonnancement fait mieux que les deux sur le compromis, sans battre chacun sur son propre critère. On vise un point du compromis, pas tout le front de Pareto. Valeurs calculées exactement sur cet exemple illustratif. Transition : pourquoi est-il difficile de trouver un ordonnancement qui minimise J ?`},
+ notes:`Temps cible : 1:40.\nSur un même workflow et les mêmes VM, comparer trois ordonnancements illustratifs. Le makespan est l'instant de fin de la dernière tâche ; l'énergie dynamique est la somme de la puissance supplémentaire multipliée par le temps d'activité de chaque VM. [Clic 1] Greedy ECT favorise la fin la plus tôt : 6 s, mais 400 J. Son temps sert de référence, sans prétendre être un optimum. [Clic 2] Greedy Energy favorise la plus faible énergie ajoutée : 260 J, mais 12 s. Son énergie sert de référence, sans prétendre être un optimum. [Clic 3] Un autre ordonnancement donne 7 s et 340 J : il offre ici un compromis. [Clic 4] Les secondes et les joules ne s'additionnent pas directement. On les divise par les références : NMR = 7/6 et NER = 340/260. [Clic 5] À poids égaux, J = 0,5 NER + 0,5 NMR = 1,24 ; les deux références ont respectivement J = 1,27 et 1,50. Ces valeurs concernent cet exemple, pas une garantie générale. Transition : pourquoi trouver un bon ordonnancement est-il difficile ?`},
 {sec:"B",anim:"hardLayers",time:110,part:1,refs:["garey","lenstra"],
  kick:"What exactly makes the problem hard?",
  title:"Four mechanisms make scheduling decisions difficult",
@@ -962,7 +962,7 @@ const MAIN_ORDER=[
 // Rebalance the existing 45-minute narrative, retaining every measured result.
 const revision={
   title:{notes:"Temps cible : 0:25.\nPrésenter le sujet de la thèse, le cadre CEA LIST et G-SCOP, et remercier le jury. Ouvrir sur le problème concret : où exécuter les tâches d’un workflow pour arbitrer temps et énergie ? Le personnage Morphe sera introduit plus tard, au moment de présenter l’agent d’apprentissage."},
-  plan:{notes:"Temps cible : 0:40.\nQuestion directrice : un agent peut-il s’adapter à des conflits énergie–temps différents sans recevoir d’étiquette de contexte ? Problème et diagnostic, puis idée de pondérer plusieurs politiques à partir d’une observation. Il faut donc apprendre les régions où elles contribuent : partition souple, simplexe, distributions empiriques, transport entropique. Ensuite seulement assembler ces ingrédients dans SWARM, expliquer l’entraînement et évaluer. Terminer par le positionnement et les limites."},
+  plan:{notes:"Temps cible : 0:40.\nPrésenter les cinq étapes : l'enjeu énergétique ; l'ordonnancement et l'apprentissage ; les limites d'une politique partagée selon le contexte ; SWARM et son évaluation ; les conclusions et perspectives. Question directrice : un agent peut-il s'adapter à des compromis énergie–temps différents sans recevoir d'étiquette de contexte ?"},
   morpheMeet:{kick:"We now turn to learning. Let us call our agent Morphe.",
     title:"Meet Morphe: the learning agent that decides where each task runs",
     notes:"Temps cible : 0:55.\nNous avons posé le problème et son objectif J ; nous passons maintenant à l’apprentissage. Donner un nom à ce décideur : Morphe, notre personnage-guide, pas encore la méthode SWARM. Il observe les tâches et les VM, choisit une paire faisable, et cherche à minimiser J. Au départ, une seule politique partagée pour toutes les situations : c’est l’approche la plus naturelle, entraîner un seul agent sur tous les contextes. La thèse montre où cette réponse unique atteint ses limites, puis comment SWARM maintient un répertoire de politiques et le mobilise selon le contexte."},
@@ -1351,7 +1351,7 @@ ANIM.news=host=>{
   const P4=card("web",web("iea.org/reports","IEA, Key questions on energy and AI"+rf("iea26"),"Data-centre electricity use set to double to around 950 TWh by 2030",""),"left:80px;top:330px;width:600px",1.5);
   const P5=card("paper",paper("Critical Infrastructure Lab"+rf("jansen"),"University of Amsterdam","Who gets the electricity?","Expanding data infrastructures shape how natural resources are managed, distributed and depleted (research framing of Fieke Jansen)."),"left:470px;top:170px;width:520px",-4);
   const P6=card("web",web("iea.org/reports/energy-and-ai","IEA, Energy and AI"+rf("iea"),"Data centres: about 10 % of the growth in world electricity demand to 2030",""),"left:700px;top:395px;width:620px",3);
-  const veil=E("div","veil",'<span style="color:#FEBC18">Can better scheduling reduce energy consumption?</span>',fl);
+  const veil=E("div","veil",'<span style="color:#FEBC18">How can we reduce the energy footprint of computing?</span>',fl);
   return{steps:9,go(k,instant){wna(host,instant,()=>{
     els.forEach(e=>{const on=e.dc?(e.lab.includes("2030")?k>=3:k>=2):k>=1;growX(e.r,on,.8);showEl(e.t,on);showEl(e.n,on);});
     rv(k1,k>=3);rv(household,k>=4);hh.forEach(row=>rv(row,k>=4));setClimate(k>=5&&k<9);
@@ -2619,88 +2619,79 @@ ANIM.hardLayers=host=>{
 /* ---- Slide 6: DAG + Gantt (Animation 2) ---- */
 /* ---- Problem formulation: the two criteria and the framing hypotheses ---- */
 ANIM.biobj=host=>{
-  // DATA — small exact example. Duration = work / speed, energy = ΔP × duration. VM3 only accepts small tasks.
-  // Greedy ECT and Greedy Energy schedules are computed by list scheduling in the order t1, t4, t2, t3, t5;
-  // the scored schedule is the lowest-J schedule of this instance.
-  const VMS=[{n:"VM1",d:"speed 2, ΔP = 60 W",dp:60},{n:"VM2",d:"speed 1, ΔP = 20 W",dp:20},{n:"VM3",d:"speed 1, ΔP = 10 W, small tasks",dp:10}];
-  const SCH={
-    sc:{cap:"Schedule to score",col:"#63003C",ex:7.4,tasks:[["t1",0,0,1],["t4",2,0,2],["t2",0,1,3],["t3",1,1,7],["t5",2,3,5]]},
-    ect:{cap:"Greedy ECT: each task where it finishes earliest",col:"#004E7D",ex:6.4,tasks:[["t1",0,0,1],["t4",2,0,2],["t2",0,1,3],["t3",0,3,6],["t5",2,3,5]]},
-    en:{cap:"Greedy Energy: each task where it adds the least energy",col:"#0094B5",ex:2.4,tasks:[["t1",2,0,2],["t4",2,2,4],["t2",1,2,6],["t3",1,6,12],["t5",2,6,8]]}};
-  Object.values(SCH).forEach(s=>{s.C=Math.max(...s.tasks.map(x=>x[3]));s.E=s.tasks.reduce((a,x)=>a+VMS[x[1]].dp*(x[3]-x[2]),0);});
-  const CREF=SCH.ect.C,EREF=SCH.en.E,ALPHA=.5;
-  const Jof=s=>ALPHA*s.E/EREF+(1-ALPHA)*s.C/CREF;
-  const NMR=SCH.sc.C/CREF,NER=SCH.sc.E/EREF;
-  const TIME="#004E7D",ENERGY="#40B769",DARKG="#2E8B57",COST="#63003C",GREY="#7C878F";
-  const wrap=E("div",null,null,host);
-  wrap.style.cssText="position:absolute;inset:0;display:flex;gap:30px;padding:12px 28px 30px";
-  const L_=E("div",null,null,wrap);L_.style.cssText="flex:1.12;min-width:0;display:flex;flex-direction:column";
-  const R_=E("div",null,null,wrap);R_.style.cssText="flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:8px";
-  const svg=S("svg",{viewBox:"0 0 720 480",style:"width:100%;flex:1;min-height:0",role:"img",
-    "aria-label":"Gantt chart on three VMs. Bar height is the extra power of the VM and bar width is the run time, so the bar area is dynamic energy. The chart shows in turn the schedule to score, the Greedy ECT schedule and the Greedy Energy schedule."},L_);
-  const X0=130,SX=47,PXT=t=>X0+t*SX,HS=2.1;
-  const txt=(p,x,y,s,o={})=>{const t=S("text",{x,y,"font-size":o.size||16,"font-weight":o.w||500,"text-anchor":o.a||"start"},p);
-    t.textContent=s;t.style.fill=o.c||"#313E48";return t;};
-  const fade=g=>{g.style.transition="opacity .45s";g.style.opacity="0";return g;};
-  let y=112;const base=VMS.map(v=>{y+=v.dp*HS;const b=y;y+=40;return b;});
-  const AXIS=y-12;
-  const frame=S("g",null,svg);
-  VMS.forEach((v,i)=>{
-    S("line",{x1:X0,y1:base[i],x2:PXT(12),y2:base[i],stroke:"#D5DADF","stroke-width":1.5},frame);
-    const yc=i===2?base[i]-22:base[i]-v.dp*HS/2-2;
-    txt(frame,X0-12,yc,v.n,{w:750,a:"end",c:"#191921"});
-    txt(frame,X0-12,yc+17,v.d.split(", ")[1],{size:13,a:"end",c:GREY});
-    if(i===2)txt(frame,X0-12,yc+33,"small tasks only",{size:13,a:"end",c:GREY});
+  // The same illustrative schedules are scored against the two greedy references.
+  const power=[60,20,10];
+  const schedules=[
+    {name:"Greedy ECT",role:"TIME REFERENCE",color:"#004E7D",rule:"Each task finishes as early as possible",
+      tasks:[["t1",0,0,1],["t4",2,0,2],["t2",0,1,3],["t3",0,3,6],["t5",2,3,5]]},
+    {name:"Greedy Energy",role:"ENERGY REFERENCE",color:"#0094B5",rule:"Each task adds as little energy as possible",
+      tasks:[["t1",2,0,2],["t4",2,2,4],["t2",1,2,6],["t3",1,6,12],["t5",2,6,8]]},
+    {name:"Another schedule",role:"ILLUSTRATIVE COMPROMISE",color:"#7C878F",rule:"A different placement of the same tasks",
+      tasks:[["t1",0,0,1],["t4",2,0,2],["t2",0,1,3],["t3",1,1,7],["t5",2,3,5]]}
+  ];
+  schedules.forEach(s=>{
+    s.time=Math.max(...s.tasks.map(t=>t[3]));
+    s.energy=s.tasks.reduce((sum,t)=>sum+power[t[1]]*(t[3]-t[2]),0);
   });
-  S("line",{x1:X0,y1:AXIS,x2:PXT(12),y2:AXIS,stroke:"#313E48","stroke-width":1.5},frame);
-  for(let t=0;t<=12;t+=2)txt(frame,PXT(t),AXIS+21,t+" s",{size:13.5,a:"middle",c:GREY});
-  const layers={};
-  Object.entries(SCH).forEach(([key,s])=>{
-    const g=fade(S("g",null,svg));
-    txt(g,X0,24,s.cap,{size:17,w:750,c:s.col});
-    const bars=s.tasks.map(([t,vm,a,b])=>{
-      const hh=VMS[vm].dp*HS,r=S("rect",{x:PXT(a)+1,y:base[vm]-hh,width:(b-a)*SX-2,height:hh,rx:4,fill:"#D5DADF",stroke:GREY,"stroke-width":1.2},g);
-      r.style.transition="fill .45s, stroke .45s";
-      txt(g,PXT((a+b)/2),base[vm]-hh/2+5,t,{size:hh<30?13:15,w:700,a:"middle",c:"#191921"});
-      return r;});
-    const mk=fade(S("g",null,g));
-    S("line",{x1:PXT(s.C),y1:52,x2:PXT(s.C),y2:AXIS,stroke:TIME,"stroke-width":3},mk);
-    S("line",{x1:PXT(0),y1:60,x2:PXT(s.C),y2:60,stroke:TIME,"stroke-width":2},mk);
-    S("path",{d:"M"+(PXT(s.C)-9)+" 54 l9 6 l-9 6",fill:"none",stroke:TIME,"stroke-width":2},mk);
-    txt(mk,PXT(s.C/2),50,"Makespan = "+s.C+" s",{size:15.5,w:700,a:"middle",c:TIME});
-    const en=fade(S("g",null,g));
-    txt(en,PXT(s.ex),base[0]-74,"Energy = bar area",{w:700,c:DARKG});
-    txt(en,PXT(s.ex),base[0]-53,"= "+s.E+" J",{size:15.5,w:650,c:DARKG});
-    layers[key]={g,bars,mk,en};
-  });
-  const row=(cap,color,src,note)=>{
-    const el=eqb(R_,cap,src);
-    el.style.cssText="margin:0;padding:7px 12px 6px 14px;border:1px solid #E1E3E7;border-left:4px solid "+color+";border-radius:8px;background:#fff";
-    const heading=el.querySelector(".cap");
-    heading.style.cssText="font-size:13px;font-weight:750;letter-spacing:.015em;text-transform:none;color:"+color+";margin-bottom:1px";
-    const math=el.querySelector("math");
-    math.style.cssText="margin:0;font-size:17px;line-height:1.15";
-    if(note)E("div",null,note,el).style.cssText="font-size:13px;line-height:1.25;color:#5C626A;margin-top:2px";
-    return el;};
-  const f2=v=>v.toFixed(2);
-  const o1=row("Objective 1, makespan",TIME,"C_{\\max}=\\max_i C_i="+SCH.sc.C+"\\,\\mathrm{s}","Finish time of the last task.");
-  const o2=row("Objective 2, dynamic energy",ENERGY,"E_{\\mathrm{dyn}}=\\sum_j \\Delta P_j\\,T_j^{\\mathrm{busy}}="+SCH.sc.E+"\\,\\mathrm{J}","Extra power of each VM times its busy time.");
-  const r1=row("Time reference, Greedy ECT","#004E7D","\\mathrm{NMR}=\\frac{C_{\\max}}{C_{\\mathrm{ref}}}=\\frac{"+SCH.sc.C+"}{"+CREF+"}="+f2(NMR),"Fast, but it keeps the power-hungry VM1 busy.");
-  const r2=row("Energy reference, Greedy Energy","#0094B5","\\mathrm{NER}=\\frac{E_{\\mathrm{dyn}}}{E_{\\mathrm{ref}}}=\\frac{"+SCH.sc.E+"}{"+EREF+"}="+f2(NER),"Frugal, but the workflow takes twice as long.");
-  const cost=row("Combined objective",COST,"J=\\alpha\\,\\mathrm{NER}+(1-\\alpha)\\,\\mathrm{NMR},\\quad \\alpha=0.5",
-    "Greedy ECT: J = "+f2(Jof(SCH.ect))+". Greedy Energy: J = "+f2(Jof(SCH.en))+". Lower is better.");
-  cost.style.background="#faf1f5";cost.style.borderLeftWidth="6px";cost.style.padding="10px 10px 10px 16px";
-  E("div","srcline","Assumptions: pre-provisioned VM pool, workflows known at admission, fixed VM speeds and powers.",R_);
-  return{steps:5,go(k,instant){wna(host,instant,()=>{
-    const cur=k===3?"ect":k===4?"en":"sc";
-    Object.entries(layers).forEach(([key,l])=>{
-      l.g.style.opacity=key===cur?"1":"0";
-      const green=key!=="sc"||k>=2;
-      l.bars.forEach(b=>{b.setAttribute("fill",green?ENERGY:"#D5DADF");b.setAttribute("fill-opacity",green?".55":"1");b.setAttribute("stroke",green?DARKG:GREY);});
-      l.mk.style.opacity=(key!=="sc"||k>=1)?"1":"0";
-      l.en.style.opacity=(key!=="sc"||k>=2)?"1":"0";
+  const [fast,frugal,example]=schedules;
+  const score=s=>.5*s.time/fast.time+.5*s.energy/frugal.energy;
+  const w=E("div",null,null,host);
+  w.style.cssText="position:absolute;inset:10px 35px 20px;display:flex;flex-direction:column;gap:8px";
+  E("div",null,"Same workflow + same VM pool → different schedules → different outcomes",w)
+    .style.cssText="text-align:center;font-size:23px;font-weight:750;color:#191921";
+  E("div",null,"Makespan = when the last task finishes  ·  Dynamic energy = extra VM power × busy time",w)
+    .style.cssText="text-align:center;font-size:17px;color:#5c5c66";
+  const cards=E("div",null,null,w);
+  cards.style.cssText="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;flex:1;min-height:0";
+  const cardEls=schedules.map((s,i)=>{
+    const c=E("div","rv",null,cards);
+    c.style.cssText="padding:10px 18px;border:2px "+(i===0?"dashed":i===1?"dotted":"solid")+" "+s.color+";border-radius:12px;background:#fff;display:flex;flex-direction:column;gap:5px";
+    E("div",null,s.role,c).style.cssText="font-size:13px;font-weight:800;letter-spacing:.05em;color:"+s.color;
+    E("div",null,s.name,c).style.cssText="font-size:25px;font-weight:800;color:#191921";
+    E("div",null,s.rule,c).style.cssText="font-size:15px;min-height:24px;color:#5c5c66";
+    const chart=S("svg",{viewBox:"0 0 420 86",style:"width:100%;height:76px",role:"img",
+      "aria-label":s.name+": task placements on three VMs, with a shared time scale from 0 to 12 seconds."},c);
+    [0,1,2].forEach(vm=>{
+      const y=vm*22;
+      const label=S("text",{x:0,y:y+14,"font-size":13,"font-weight":700,fill:"#5c5c66"},chart);
+      label.textContent="VM"+(vm+1);
+      S("line",{x1:55,y1:y+18,x2:403,y2:y+18,stroke:"#7C878F","stroke-width":1},chart);
     });
-    rv(o1,k>=1);rv(o2,k>=2);rv(r1,k>=3);rv(r2,k>=4);rv(cost,k>=5);});}};
+    s.tasks.forEach(([task,vm,start,end])=>{
+      const x=55+start*29,y=vm*22;
+      S("rect",{x,y,width:(end-start)*29,height:18,rx:3,fill:"#fff",stroke:s.color,"stroke-width":2},chart);
+      const label=S("text",{x:x+(end-start)*14.5,y:y+13,"text-anchor":"middle","font-size":12,"font-weight":700,fill:s.color},chart);
+      label.textContent=task;
+    });
+    [0,6,12].forEach(t=>{
+      const label=S("text",{x:55+t*29,y:84,"text-anchor":"middle","font-size":11,fill:"#5c5c66"},chart);
+      label.textContent=t+(t===12?" s":"");
+    });
+    const metrics=E("div",null,null,c);
+    metrics.style.cssText="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:auto";
+    [["MAKESPAN",s.time+" s"],["DYNAMIC ENERGY",s.energy+" J"]].forEach(([label,value])=>{
+      const m=E("div",null,null,metrics);m.style.cssText="padding:8px;background:#f6f6f9;border-radius:8px";
+      E("div",null,label,m).style.cssText="font-size:12px;font-weight:800;color:#5c5c66";
+      E("div",null,value,m).style.cssText="font-size:29px;font-weight:800;color:"+s.color;
+    });
+    E("div",null,i===0?"Fast, but energy-intensive":i===1?"Energy-saving, but slower":"Between these two outcomes",c)
+      .style.cssText="font-size:16px;font-weight:700;color:#191921";
+    return c;
+  });
+  const norm=E("div","rv",null,w);
+  norm.style.cssText="display:flex;justify-content:center;gap:55px;padding:12px;border-top:1px solid #7C878F;font-size:19px;color:#191921";
+  E("div",null,"Normalise time: <b>NMR = "+example.time+" / "+fast.time+" = "+(example.time/fast.time).toFixed(2)+"</b>",norm);
+  E("div",null,"Normalise energy: <b>NER = "+example.energy+" / "+frugal.energy+" = "+(example.energy/frugal.energy).toFixed(2)+"</b>",norm);
+  const result=E("div","rv",null,w);
+  result.style.cssText="text-align:center;padding:12px;border:2px solid #7C878F;border-radius:10px;font-size:21px;color:#191921";
+  result.innerHTML="<b>Equal weights: J = 0.5 NER + 0.5 NMR = "+score(example).toFixed(2)+"</b>"
+    +" <span style='font-size:16px'> · Greedy ECT: "+score(fast).toFixed(2)+" · Greedy Energy: "+score(frugal).toFixed(2)+" · lower is better</span>";
+  E("div",null,"Bars: tasks on each VM, shared 0–12 s scale. Illustrative example; greedy references are not guaranteed optima.",w)
+    .style.cssText="text-align:center;font-size:13px;color:#5c5c66";
+  return{steps:5,go(k,instant){wna(host,instant,()=>{
+    cardEls.forEach((c,i)=>rv(c,k>=i+1));
+    rv(norm,k>=4);rv(result,k>=5);
+  });}};
 };
 
 ANIM.dag=host=>{
@@ -5145,13 +5136,13 @@ ANIM.difficulty=host=>{
 ANIM.plan=host=>{
   // One thread, five parts: each part is a guiding question that the next one answers.
   const PLAN=[
-    {q:"Why has scheduling become an energy problem?"},
-    {q:"What is the problem, and how does an agent learn to schedule?"},
-    {q:"Does one shared policy match context-specific specialists?",
+    {q:"Why does the energy footprint of computing matter?"},
+    {q:"What are we optimising, and how can an agent learn to schedule?"},
+    {q:"Can one policy perform well across different contexts?",
        tag:["C1, C2","Benchmark + diagnosis of the gap"]},
-    {q:"Can specialisation emerge without context labels, and does it hold up?",
+    {q:"Can specialised policies adapt without context labels?",
        tag:["C3","Self-supervised routed mixture"]},
-    {q:"What did we establish, and what remains open?"}
+    {q:"What have we learned, and what comes next?"}
   ];
   const w=E("div",null,null,host);
   w.style.cssText="position:absolute;inset:16px 58px;display:flex;flex-direction:column;justify-content:center;gap:11px";
