@@ -1112,7 +1112,7 @@ const SWARM_STORY={
     notes:"Temps cible : 1:00.\n[Clic 1] Sans entropie, chaque observation est envoyée vers un seul spécialiste : c’est rigide. On ajoute un terme d’entropie au transport. [Clic 2] Regarder la ligne encadrée, l’observation 1, dont les deux cibles sont recopiées à droite : avec l’entropie, le poids est partagé et un spécialiste reste dominant. La ligne Σ donne la somme de chaque colonne : elle vaut 2 pour chaque spécialiste dans les deux cas, l’équilibre est conservé. [Clic 3] Le routeur apprend à reproduire ces cibles, sans étiquette de contexte. Les cibles sont recalculées au fil de l’apprentissage. Si question : Sinkhorn, ε = 0,2, q_i = Q·T_i, cibles traitées comme constantes à chaque mise à jour."},
   train:{notes:"Temps cible : 2:10.\n[Clic 1] Phase 1 : organisation initiale du routeur, sans récompense d’ordonnancement. La banque contient 27 résumés d’observations, un par contexte d’entraînement, sans étiquette. [Clic 2] Cibles équilibrées calculées par Sinkhorn à partir des sorties actuelles. [Clic 3] Le routeur se rapproche des cibles, avec une pénalité d’usage. On recommence. [Clic 4] Phase 2 : les têtes et le critique sont initialisés. SWARM ordonnance des workflows complets. [Clic 5] La récompense r = 1 − J guide PPO sur le routeur, les têtes et le critique. Le routage s’ajuste à la tâche. [Clic 6] Comparer les poids moyens des têtes sur les 27 contextes à la fin de la phase 1, après 173k pas PPO et à 1M pas. Les valeurs sont approximatives : elles ont été reconstruites à partir des couleurs de la figure 5.7, et non des données numériques originales. La moyenne masque les différences entre contextes ; elle ne décrit pas à elle seule la spécialisation. [Clic 7] Ablations : sans phase 1, J inédit = 1,0879 contre 1,0641. Transport non régularisé = 1,0768."}
 };
-SWARM_STORY.routingSimplex.notes="Temps cible : 1:15.\nChaque vecteur de poids du routeur est un point du simplexe. L'exemple (0,85, 0,05, 0,05, 0,05) est proche du sommet e₀ : la tête 0 domine, mais les autres peuvent contribuer. [Clic 1] Des points proches d'un même sommet favorisent la même tête. [Clic 2] En phase 1, on cherche des affectations concentrées et un usage équilibré des sommets sur la banque d'observations. Ce n'est pas une garantie à l'inférence. Les points sont pédagogiques. Transition : utiliser le transport optimal pour organiser ces affectations.";
+SWARM_STORY.routingSimplex.notes="Temps cible : 1:15.\nChaque vecteur de poids du routeur est un point du simplexe. L'exemple (0,85, 0,05, 0,05, 0,05) est proche du sommet e₀ : la tête 0 domine, mais les autres peuvent contribuer. [Clic 1] Des points proches d'un même sommet favorisent la même tête. [Clic 2] Si chaque observation choisit indépendamment son sommet le plus proche, elles peuvent toutes converger vers e₀ : c'est l'effondrement du routage. [Clic 3] Le préentraînement évite ce cas en imposant un usage équilibré des sommets sur le lot. Ce n'est pas une garantie à l'inférence. Les points sont pédagogiques. Transition : le transport optimal organise ces affectations équilibrées.";
 SWARM_STORY.otmath.notes="Temps cible : 1:30.\nÀ l'entrée, le transport optimal cherche le plan le moins coûteux pour déplacer une distribution vers une autre. [Clic 1] Dans SWARM, μ est la distribution des Q sorties du routeur et ν celle des K sommets, uniformément pondérés. Le coût C est la distance euclidienne au carré entre une sortie et un sommet. [Clic 2] Le plan minimise le coût tout en attribuant deux des huit points à chaque sommet dans cet exemple. [Clic 3] Il fournit des cibles au routeur. Transition : l'entropie rend ces cibles plus souples.";
 SWARM_STORY.entropy.notes="Temps cible : 1:00.\nPour une observation, comparons les cibles issues du même exemple de transport. Sans entropie, la cible est concentrée sur une tête. [Clic 1] Avec la régularisation entropique, la cible se répartit entre les têtes, tout en conservant l'équilibre global sur le lot. Cette ligne seule ne démontre pas l'équilibre : il concerne les sommes sur toutes les observations. Le routeur apprend à reproduire ces cibles, recalculées pendant la phase 1.";
 SLIDES.forEach(s=>Object.assign(s,SWARM_STORY[s.anim]||{}));
@@ -6839,7 +6839,8 @@ ANIM.routingSimplex=host=>{
   const TXT=[
     ["Router weights",["Each observation is one point.","Near e₀: head 0 dominates."],""],
     ["Clusters",["Nearby points favour the same head."],""],
-    ["Balanced clusters",["Four corners, equal target mass."],""]];
+    ["Routing collapse",["Independent nearest-corner choices","send every observation to e₀.","One head receives the whole batch."],""],
+    ["Balanced clusters",["Transport assigns mass to all four","corners while minimising total cost."],"Four corners, equal target mass."]];
   let raf=0,prev=0,cur=ST[0];
   const paint=W=>{
     W.forEach((w,i)=>{const [x,y]=P.xy(w);pts[i].g.setAttribute("transform",`translate(${x} ${y})`);});
@@ -6849,19 +6850,19 @@ ANIM.routingSimplex=host=>{
     use.forEach(({bar,v},k)=>{bar.setAttribute("width",90*avg[k]);v.textContent=avg[k].toFixed(2);});
     cur=W;
   };
-  return{steps:2,go(k,instant){
+  return{steps:3,go(k,instant){
     cancelAnimationFrame(raf);
     const [t,ls,msg]=TXT[k];title.textContent=t;ls.forEach((s,i)=>lines[i].textContent=s);bottom.textContent=msg;
     lines.forEach((el,i)=>el.textContent=ls[i]||"");
-    const state=[0,1,3][k];
+    const state=k;
     obs.forEach((o,i)=>{const c=colourOf[state](o);
       o.marks.forEach((m,n)=>m.style.display=n===c?"":"none");
       pts[i].marks.forEach((m,n)=>m.style.display=n===c?"":"none");});
     tint.forEach(e=>e.setAttribute("fill-opacity",state===1||state===3?.1:0));
     regionLbl.forEach(t=>t.style.opacity=state===1||state===3?1:0);
-    collapseTint.setAttribute("fill-opacity",0);
+    collapseTint.setAttribute("fill-opacity",state===2?.12:0);
     quarter.forEach(t=>t.style.opacity=state===3?1:0);
-    centreG.style.opacity=k===0?1:0;cornerNote.style.opacity=k===0?1:0;
+    centreG.style.opacity=state===0?1:0;cornerNote.style.opacity=state===0?1:0;
     const start=cur,target=ST[state];
     if(instant||REDUCED||k===prev){paint(target);prev=k;return;}
     const t0=performance.now();
