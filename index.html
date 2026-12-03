@@ -532,6 +532,65 @@ math{font-family:"STIX Two Math","Cambria Math","Latin Modern Math",serif;font-s
 .press.paper .dt{font-size:11px;text-align:center;color:#5c5c66;border-bottom:1px solid #191921;padding:3px 0;margin-bottom:8px;letter-spacing:.08em;text-transform:uppercase}
 .press.paper .ph{font-size:26px;font-weight:700;line-height:1.15}
 .press.paper .cols{column-count:1;column-gap:16px;font-size:13px;line-height:1.4;margin-top:8px;text-align:justify}
+/* Phase-1 backup: white plotting surface, scoped controls and accessible code dialog. */
+.phase1slide header{min-height:75px}
+.p1lab{height:660px!important;font-size:17px;color:#313E48}
+.p1lab .p1toolbar{display:flex;align-items:center;gap:10px;height:40px}
+.p1lab button,.p1code button{font:inherit;padding:5px 12px;border:1px solid #7C878F;border-radius:6px;background:#fff;color:#63003C;cursor:pointer}
+.p1lab button:focus-visible,.p1code button:focus-visible{outline:3px solid #63003C;outline-offset:2px}
+.p1lab button:disabled{opacity:.4;cursor:default}
+.p1lab .p1count{font-weight:750;flex:1}
+.p1lab .p1columns{display:grid;grid-template-columns:40% 29% 31%;height:490px}
+.p1lab .p1panel{padding:10px 12px;border:1px solid #D5DADF;min-width:0;min-height:0}
+.p1lab h3{font-size:21px;color:#63003C;margin-bottom:6px}
+.p1lab .p1sub{font-size:14px;line-height:1.35;min-height:38px}
+.p1lab .p1geometry{width:100%;height:270px;display:block}
+.p1lab .p1caption{font-size:13px;color:#313E48;min-height:18px;text-align:center;font-style:italic}
+.p1lab .p1legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;line-height:1.5}
+.p1lab .p1legend span{display:inline-flex;align-items:center;gap:5px}
+.p1lab .p1legend svg{width:22px;height:20px}
+.p1lab .p1metrics{font-size:15px;margin-top:6px;line-height:1.5;font-variant-numeric:tabular-nums}
+.p1lab ol{padding-left:24px;font-size:17px;line-height:1.32}
+.p1lab li{padding:5px 6px;border-left:4px solid transparent}
+.p1lab li.on{border-left-color:#63003C;background:#FEBC1830}
+.p1lab .p1equation{font-size:16px;line-height:1.5;margin:8px 0}
+.p1lab .p1skline{padding:2px 5px;font-size:14px;line-height:1.2;border-left:4px solid transparent}
+.p1lab .p1codelink{all:unset;cursor:pointer;color:#63003C;font-weight:700;text-decoration:underline;text-underline-offset:2px}
+.p1lab .p1codelink:hover,.p1lab .p1codelink:focus-visible{color:#004E7D;outline:2px solid #FEBC18;outline-offset:2px}
+.p1lab .p1skline.on{border-left-color:#63003C;background:#FEBC1830}
+.p1lab .p1matrix{border-collapse:separate;border-spacing:2px;margin:4px auto;font-size:13px;font-variant-numeric:tabular-nums;text-align:center}
+.p1lab .p1matrix td,.p1lab .p1matrix th{padding:1px 6px;min-width:44px;font-size:16px;line-height:18px}
+.p1lab .p1matrix th{font-size:13px;color:#313E48;font-weight:650}
+.p1lab .p1matrix td{border:1px solid #D5DADF}
+.p1lab .p1matrix caption{font-size:15px;font-weight:700;color:#63003C;padding-bottom:3px}
+.p1lab .p1story{border-left:5px solid #63003C;padding:8px 12px;margin-top:8px;font-size:19px;line-height:1.35;min-height:65px;background:#fff}
+.p1lab .p1cost{display:grid;grid-template-columns:40% 60%;font-size:15px;line-height:1.4;padding-top:7px}
+.p1lab .p1cost>div{padding:4px 12px;border-left:2px solid #D5DADF}
+.p1lab .otcolumns{display:grid;grid-template-columns:57% 43%;height:470px}
+.p1lab .otmap{width:100%;height:395px;display:block}
+.p1lab .otform{font-size:16px;line-height:1.5;min-height:118px;margin-bottom:6px}
+.p1lab .otform b{color:#63003C}
+.p1lab .otmatrix td{min-width:52px}
+.p1code{margin:auto;width:min(1240px,94vw);max-height:90vh;padding:24px;border:2px solid #63003C;border-radius:12px;background:#fff;color:#313E48}
+.p1code::backdrop{background:#313E48aa}
+.p1code header{display:flex;align-items:center;gap:12px;min-height:0;margin-bottom:12px}
+.p1code h2{flex:1;font-size:23px}
+.p1code nav{display:flex;gap:8px;margin:12px 0}
+.p1code button[aria-pressed="true"]{border:2px solid #63003C;font-weight:750}
+.p1code pre{font:18px/1.45 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre-wrap;background:#fff;border:1px solid #D5DADF;padding:16px}
+.p1code p{font-size:16px;line-height:1.5;margin-top:10px}
+@media print{
+  @page phase1{size:1600px 900px;margin:0}
+  body:has(.slide.active .p1lab){page:phase1;width:1600px;height:900px;overflow:hidden}
+  body:has(.slide.active .p1lab) #viewport{position:static;width:1600px;height:900px}
+  body:has(.slide.active .p1lab) #stage{position:relative;left:0;top:0;transform:none!important}
+  body:has(.slide.active .p1lab) .slide{border-radius:0;box-shadow:none}
+  body:has(.slide.active .p1lab) #progress,
+  body:has(.slide.active .p1lab) #pageno,
+  body:has(.slide.active .p1lab) #hint,
+  body:has(.slide.active .p1lab) #ppanel,
+  body:has(.slide.active .p1lab) .overlay{display:none!important}
+}
 </style>
 </head>
 <body>
@@ -821,7 +880,7 @@ Slide charnière : laisser l'image expliquer l'intuition, sans commenter l'anato
  title:"Optimal transport keeps every competency in play",
  notes:`Temps cible : 1:20.\nRester sur l'intuition, sans détailler les marges. [Clic 1] Relier les situations observées aux compétences disponibles. [Clic 2] Choisir toujours la tête préférée peut négliger les autres. [Clic 3] Le transport optimal cherche une allocation peu coûteuse qui garde toutes les compétences impliquées : dans ce petit exemple, deux états par tête. [Clic 4] L'entropie assouplit cette affectation : plusieurs têtes peuvent contribuer, et les poids souples deviennent les cibles du routeur. Le plan concentré est l'optimum linéaire exact de l'exemple. Le plan souple est calculé par Sinkhorn à epsilon=0,2. Les formules, les marges et le détail des itérations sont disponibles en annexe. Transition directe vers l'entraînement en deux phases.`},
 {sec:"BK",anim:"sinkhorn",time:0,part:2,refs:["sinkhorn","cuturi"],
- title:"Entropy softens the assignments. Sinkhorn restores the balance",
+ title:"Entropy softens the assignments.",
  sub:"The same 8 states × 4 heads, computed transport masses",
  take:"Small ε concentrates the plan. Large ε spreads it.",
  notes:`Temps cible : 1:30.\nMême lot, mêmes coûts. [Clic 1] Ajouter moins epsilon fois l'entropie H(T)=−Σ T log T rend le plan souple. Le noyau de Gibbs privilégie les coûts faibles. [Clic 2] Normaliser les lignes impose 1/8 mais pas les colonnes. [Clic 3] Normaliser les colonnes impose 1/4 mais perturbe les lignes. Les sommes réellement calculées sont affichées. [Clic 4] Cent cycles satisfont les deux contraintes à la tolérance affichée. Utiliser le curseur pour comparer des epsilon : petit, concentré. Grand, diffus. [Clic 5] Multiplier une ligne du plan par Q produit une distribution cible q. Les cellules montrent alors q, les marges restent celles du plan T. Une matrice rectangulaire Q×K n'est pas doublement stochastique au sens usuel : ses marges sont 1/Q et 1/K. Epsilon_OT retenu : 0,2.`},
@@ -1025,7 +1084,6 @@ const revision={
   otmath:{time:65,title:"Optimal transport compares the point cloud with the simplex vertices",
     kick:"Two empirical distributions turn clustering into a geometric problem.",
     notes:"Temps cible : 1:05.\nSortir momentanément du vocabulaire MDP. Le réseau transforme les statistiques z en λ sur le simplexe. Le nuage de Q sorties forme μ, les K sommets one-hot munis de masses uniformes forment ν. W2² est le coût optimal entre ces mesures pour Cik=‖λi−ek‖² dans R4, pas une distance écran ni entre états bruts. Montrer les choix indépendants puis le couplage équilibré. Le transport compare et organise des masses collectivement. Softmax seul contraint chaque sortie indépendamment. L’entropie est introduite ensuite. Les itérations Sinkhorn restent en annexe. L’OT est un choix géométrique motivé, pas l’unique outil possible ni une preuve de récupération des vrais contextes."},
-  sinkhorn:{sec:"BK",time:0,kick:"Inspect the numerical Sinkhorn iterations."},
   swarm:{time:55,kick:'<span style="display:inline-block;padding:2px 10px;border-radius:999px;background:#63003C;color:#fff;font-size:12.5px;font-weight:800;letter-spacing:.03em;margin-right:8px">Contribution C3</span> One router, independent heads, one mixed policy.'},
   train:{time:130,refs:["swav","cuturi","energyrl"],
     notes:"Temps cible : 2:10.\nPhase 1 : apprentissage auto-supervisé du seul routeur sur 27 résumés initiaux, cibles q calculées par transport entropique et traitées constantes lors de la mise à jour. Phase 2 : initialiser les politiques et le critique, puis optimiser routeur, têtes et critique par PPO. Le routage peut quitter l’équilibre initial pour améliorer la récompense. L’équilibre n’est pas une contrainte de déploiement. Étape 6 : montrer la figure mesurée de routage, axes têtes et contextes selon la figure. Étape 7 : justifier la procédure avec les ablations B.5 : sans phase 1, J inédit=1.0879 contre 1.0641. Transport non régularisé=1.0768. Rappeler rT=1−J, références gloutonnes calculées sur la même instance et α=.5. Le baseline est adapté de Chandrasiri et Meedeniya (2025). Ne pas attribuer sans vérification la formule exacte de notre normalisation à cet article. Les heuristiques servent de références scalaires, pas de labels d’actions ni de garanties de qualité."},
@@ -1120,6 +1178,28 @@ SLIDES.forEach(s=>Object.assign(s,SWARM_STORY[s.anim]||{}));
 SLIDES.forEach(s=>{if(s.anim==="sinkhorn"||s.anim==="swarm")s.first=false;});
 const narrativeRank=new Map(MAIN_ORDER.map((id,i)=>[id,i]));
 SLIDES.sort((a,b)=>(narrativeRank.get(a.anim)??MAIN_ORDER.length)-(narrativeRank.get(b.anim)??MAIN_ORDER.length));
+SLIDES.push({
+  sec:"BK",anim:"bkPhase1Defense",time:0,first:false,part:2,
+  title:"Phase 1 : des masses aux prédictions du routeur",
+  notes:`Annexe de défense. Flèches ou boutons pour avancer, lien « Code » (panneau Sinkhorn) pour les deux pseudo-codes.
+Source : manuscrit final, équations 5.8–5.11, algorithme 1 p. 67 et annexe B.1.
+Les 100 tours sont internes à Sinkhorn ; chaque tour extérieur fait un seul pas Adam sur le routeur.
+Exemple : huit sorties, quatre têtes. Premier pas Adam (taux 0,1, β1 = 0,9, β2 = 0,999) sur les logits, cibles q fixes pendant le pas.
+Coût quadratique Cᵢₖ = ‖λᵢ − eₖ‖², cibles q = QT arrêtées, puis recalculées au tour suivant.
+Avec U : écart max au quota 27,54 points ; CE seule : 29,00 points (départ : 32,38).
+Quand la moyenne des prédictions atteint le quota, U = 0 et son gradient est nul.
+Ablation B.5 : retirer U fait passer J de 1,0641 à 1,0803 sur les contextes inédits.`
+});
+SLIDES.push({
+  sec:"BK",anim:"bkOtBakeries",time:0,first:false,part:2,refs:["kantorovich","peyre"],
+  title:"Transport optimal : des boulangeries aux cafés",
+  notes:`Annexe. Exemple classique du transport optimal (Kantorovich 1942 ; Peyré et Cuturi 2019, ch. 2).
+Trois boulangeries produisent 30, 50 et 20 croissants ; quatre cafés en demandent 25, 25, 30 et 20. Total : 100 = 100.
+Distance totale d'un plan : nombre de croissants × distance parcourue (km), sommé sur les trajets.
+Glouton : chaque boulangerie livre tout au café le plus proche. C1 ne reçoit rien et C3 en reçoit 50 pour 30 demandés : les contraintes ne sont pas respectées. Il faut une décision globale.
+Monge : une seule destination par boulangerie, impossible ici (B2 a 50 croissants, aucun café n'en demande 50). Kantorovich autorise le fractionnement : T_ij croissants de i vers j.
+Programme linéaire : min Σ C_ij T_ij sous Σ_j T_ij = a_i, Σ_i T_ij = b_j, T ≥ 0. Optimum : distance totale de 162,8 croissants·km ; B1 envoie 5 à C1 et 25 à C2, B2 envoie 20 à C1 et 30 à C3, B3 envoie 20 à C4.`
+});
 
 /* ================================================================
    HELPERS
@@ -1932,11 +2012,11 @@ function headMark(parent,k,r,opt={}){
   if(shape==="triangle")return S("path",{d:`M0 ${-r*1.15} L${r*1.05} ${r*.75} L${-r*1.05} ${r*.75} Z`,fill,stroke,"stroke-width":sw},parent);
   return S("path",{d:`M0 ${-r*1.2} L${r*1.1} 0 L0 ${r*1.2} L${-r*1.1} 0 Z`,fill,stroke,"stroke-width":sw},parent);
 }
-function tetraProjector(cx,cy,sc){
+function tetraProjector(cx,cy,sc,yaw=.18,pitch=.65){
   const raw=[[0,Math.sqrt(3),0],[-Math.sqrt(2),-1/Math.sqrt(3),Math.sqrt(2/3)],
     [Math.sqrt(2),-1/Math.sqrt(3),Math.sqrt(2/3)],[0,-1/Math.sqrt(3),-2*Math.sqrt(2/3)]];
   const V=raw.map(([x,y,z])=>{
-    const yaw=.18,pitch=.65,xx=x*Math.cos(yaw)+z*Math.sin(yaw),zz=-x*Math.sin(yaw)+z*Math.cos(yaw);
+    const xx=x*Math.cos(yaw)+z*Math.sin(yaw),zz=-x*Math.sin(yaw)+z*Math.cos(yaw);
     return[cx+sc*xx,cy-sc*(y*Math.cos(pitch)-zz*Math.sin(pitch)),y*Math.sin(pitch)+zz*Math.cos(pitch)];
   });
   const xy=w=>[0,1].map(a=>w.reduce((s,v,i)=>s+v*V[i][a],0));
@@ -6892,6 +6972,343 @@ ANIM.entropy=host=>{
   text(softGroup,750,445,"Soft assignments, balanced across the batch",27,"#63003C","middle");
   return{steps:1,go(k,instant){wna(host,instant,()=>showEl(softGroup,k>=1));}};
 };
+ANIM.bkPhase1Defense=host=>{
+  host.classList.add("p1lab");
+  // Web export of paper_repro.viz.paris_saclay ROLE (canonical colours and markers).
+  const col={ours:"#63003C",baseline:"#004E7D",prior:"#0094B5",secondary:"#7C878F",highlight:"#FEBC18",ink:"#313E48",line:"#D5DADF"};
+  const {Q,K,LAMBDA,COST}=SWARM_OT,eps=.2,aU=10;
+  const mean=W=>Array.from({length:K},(_,k)=>W.reduce((s,r)=>s+r[k],0)/Q);
+  const deviation=W=>Math.max(...mean(W).map(v=>Math.abs(v-1/K)));
+  const util=W=>mean(W).reduce((s,v)=>s+(v-1/K)**2,0)/K;
+  const lse=r=>{const m=Math.max(...r);return m+Math.log(r.reduce((s,v)=>s+Math.exp(v-m),0));};
+  const M=COST.map(r=>r.map(c=>-c/eps)),alpha=Array(Q).fill(0),beta=Array(K).fill(0);
+  const plan=()=>M.map((r,i)=>r.map((v,k)=>Math.exp(v+alpha[i]+beta[k])));
+  const kernel=plan(),snapshots=[kernel];
+  for(let t=0;t<100;t++){
+    for(let i=0;i<Q;i++)alpha[i]=-Math.log(Q)-lse(M[i].map((v,k)=>v+beta[k]));
+    if(t===0)snapshots.push(plan());
+    for(let k=0;k<K;k++)beta[k]=-Math.log(K)-lse(M.map((r,i)=>r[k]+alpha[i]));
+    if(t===0)snapshots.push(plan());
+  }
+  const T=plan(),targets=T.map(r=>r.map(v=>Q*v));snapshots.push(T);
+  const adam={lr:.1,beta1:.9,beta2:.999,eps:1e-8};
+  // First Adam step on logits h = log λ (softmax is shift-invariant). Gradients are w.r.t. h:
+  // ∂CE/∂h = (λ − q)/Q ; ∂U/∂h = (2/(QK)) λ ⊙ (d − ⟨λ,d⟩), i.e. ∂U/∂λ through the softmax Jacobian.
+  // Matches torch.optim.Adam(lr=0.1) on the same loss.
+  const stepAdam=weight=>{
+    const d=mean(LAMBDA).map(v=>v-1/K);
+    return LAMBDA.map((r,i)=>{
+      const dot=r.reduce((s,v,k)=>s+v*d[k],0);
+      const h=r.map((v,k)=>{
+        const grad=(v-targets[i][k])/Q+weight*2/(Q*K)*v*(d[k]-dot);
+        const m=(1-adam.beta1)*grad,second=(1-adam.beta2)*grad*grad;
+        const mhat=m/(1-adam.beta1),vhat=second/(1-adam.beta2);
+        return Math.log(v)-adam.lr*mhat/(Math.sqrt(vhat)+adam.eps);
+      });
+      const z=lse(h);return h.map(v=>Math.exp(v-z));
+    });
+  };
+  const updated=stepAdam(aU),without=stepAdam(0);
+  const toolbar=E("div","p1toolbar",null,host);
+  const count=E("span","p1count","",toolbar);
+  const back=E("button",null,"← Étape",toolbar),forward=E("button",null,"Étape →",toolbar);
+  const reset=E("button",null,"Recommencer",toolbar);
+  const returnToTrain=E("button",null,"Retour à l’exposé",toolbar);
+  returnToTrain.addEventListener("click",()=>goTo(SLIDES.findIndex(s=>s.anim==="train")));
+  const columns=E("div","p1columns",null,host);
+  const left=E("div","p1panel",null,columns);
+  E("h3",null,"1 · Les poids dans le simplexe",left);
+  const geometrySub=E("div","p1sub","Chaque point représente les quatre poids d’une observation.",left);
+  geometrySub.style.minHeight="20px";
+  const svg=S("svg",{viewBox:"0 0 560 300",class:"p1geometry",role:"img","aria-label":"Prédictions et cibles dans le simplexe à quatre sommets"},left);
+  const P=tetraProjector(280,150,96,0,-.62);P.draw(svg);
+  // Vertex labels placed beside each vertex (outside the point cloud), with a white halo.
+  [[20,7,"start"],[-20,7,"end"],[20,7,"start"],[20,7,"start"]].forEach(([dx,dy,anchor],k)=>{
+    const t=S("text",{x:P.V[k][0]+dx,y:P.V[k][1]+dy,"font-size":20,"font-weight":800,fill:HEAD_COL[k],"text-anchor":anchor,
+      stroke:"#fff","stroke-width":4,"paint-order":"stroke","stroke-linejoin":"round"},svg);
+    t.textContent=`e${"₀₁₂₃"[k]}`;
+  });
+  const mark=(p,type,x,y,size=5)=>{
+    const g=S("g",{transform:`translate(${x} ${y})`},p),c=col[type];
+    if(type==="ours")S("circle",{r:size,fill:c,stroke:"#fff","stroke-width":1},g);
+    if(type==="baseline")S("rect",{x:-size,y:-size,width:2*size,height:2*size,fill:"#fff",stroke:c,"stroke-width":2},g);
+    if(type==="prior")S("path",{d:`M0 ${-size-1} L${size+1} ${size} H${-size-1} Z`,fill:"#fff",stroke:c,"stroke-width":2},g);
+    if(type==="secondary")S("path",{d:`M${-size} ${-size} L${size} ${size} M${-size} ${size} L${size} ${-size}`,stroke:c,"stroke-width":2.5},g);
+    if(type==="highlight")S("path",{d:Array.from({length:10},(_,i)=>{const a=-Math.PI/2+i*Math.PI/5,r=i%2?size*.45:size;return `${i?"L":"M"}${r*Math.cos(a)} ${r*Math.sin(a)}`;}).join(" ")+" Z",fill:c,stroke:col.ink,"stroke-width":1},g);
+    return g;
+  };
+  const centroid=P.xy(Array(K).fill(1/K)),quota=mark(svg,"highlight",...centroid,10);
+  const meanGap=S("line",{x1:centroid[0],y1:centroid[1],x2:centroid[0],y2:centroid[1],stroke:col.secondary,"stroke-width":2.5,"stroke-dasharray":"10 5"},svg);
+  const paths=S("g",null,svg),ghosts=S("g",null,svg),qpoints=S("g",null,svg),points=S("g",null,svg);
+  const lambdaDots=LAMBDA.map(r=>mark(points,"ours",...P.xy(r)));
+  const qDots=targets.map(r=>mark(qpoints,"prior",...P.xy(r),6));
+  without.forEach(r=>mark(ghosts,"baseline",...P.xy(r),5));
+  const bary=mark(svg,"secondary",...P.xy(mean(LAMBDA)),9);
+  const label=E("div","p1caption","",left);
+  const legend=E("div","p1legend",null,left);
+  [["ours","λ : prédiction"],["prior","q : cible"],["secondary","moyenne de λ"],["highlight","quota : ¼ par tête"],["baseline","Adam sans U"]].forEach(([type,txt])=>{
+    const item=E("span",null,null,legend),icon=S("svg",{viewBox:"0 0 22 20"},item);mark(icon,type,11,10,5);E("span",null,txt,item);
+  });
+  const metrics=E("div","p1metrics",null,left);
+  const mid=E("div","p1panel",null,columns);
+  E("h3",null,"2 · Phase 1 (boucle extérieure)",mid);
+  const list=E("ol",null,null,mid);
+  const alg=[
+    "Prédire λᵢ = rψ(sᵢ) sur la banque fixe.",
+    "Coûts Cᵢₖ = ‖λᵢ − eₖ‖².",
+    "Sinkhorn : calculer le plan T.",
+    "Cibles qᵢ = Q Tᵢ ; arrêter leur gradient.",
+    "Minimiser CE(q, λ) + aᵤ U(λ).",
+    "<b>Un pas Adam</b> sur ψ, puis revenir à 1."
+  ].map(t=>E("li",null,t,list));
+  E("div","p1equation","CE = −(1/Q) Σᵢₖ qᵢₖ log λᵢₖ<br>U = (1/K) Σₖ (λ̄ₖ − 1/K)²<br><b>λ̄ₖ = moyenne des prédictions</b>",mid);
+  E("div","p1sub","Paramètres entraînés : routeur ψ.<br>Cibles q maintenues constantes pendant le pas Adam.",mid);
+  const right=E("div","p1panel",null,columns);
+  E("h3",null,"3 · Sinkhorn (boucle intérieure)",right);
+  E("div","p1sub","min<sub>T≥0</sub> ⟨C,T⟩ + ε Σᵢₖ Tᵢₖ log Tᵢₖ<br>sous Σₖ Tᵢₖ = aᵢ = 1/Q ; Σᵢ Tᵢₖ = bₖ = 1/K",right);
+  const sk=[
+    "G = exp(−C/ε) ; u = 1 ; v = 1",
+    "u ← a ⊘ (Gv) : régler les lignes",
+    "v ← b ⊘ (Gᵀu) : régler les colonnes",
+    "Répéter 100 tours ; T = diag(u)Gdiag(v)"
+  ].map(t=>E("div","p1skline",t,right));
+  const skNote=E("div","p1sub","⊘ : division scalaire · ",right);
+  const code=E("button","p1codelink","Code",skNote);code.title="Afficher les pseudo-codes";
+  skNote.style.minHeight="20px";
+  const table=E("table","p1matrix",null,right),matCaption=E("caption",null,"",table);
+  E("thead",null,"<tr><th>i</th><th>H₀</th><th>H₁</th><th>H₂</th><th>H₃</th><th>Σ ligne</th></tr>",table);
+  const body=E("tbody",null,null,table);
+  const cells=Array.from({length:Q},(_,i)=>{
+    const tr=E("tr",null,null,body);E("th",null,String(i+1),tr);
+    return Array.from({length:K+1},()=>E("td",null,"",tr));
+  });
+  const sums=E("tr",null,null,body);E("th",null,"Σ col.",sums);
+  const sumCells=Array.from({length:K+1},()=>E("th",null,"",sums));
+  const residual=E("div","p1sub",null,right);
+  const story=E("div","p1story",null,host);story.setAttribute("aria-live","polite");
+  E("div","p1cost","<div><b>Sinkhorn : O(IQK)</b> en temps · O(QK) en mémoire<br>Q = 27, K = 4, I = 100 : 10 800 termes par sens.</div><div><b>Phase 1 : O(S [F + B + IQK + P])</b><br>S : mises à jour · F/B : passes avant/arrière sur la banque · P : paramètres.</div>",host);
+  const dialog=E("dialog","p1code",null,host);
+  dialog.setAttribute("aria-label","Pseudo-codes de la phase 1 et de Sinkhorn");
+  const dh=E("header",null,null,dialog);E("h2",null,"Pseudo-codes",dh);
+  const close=E("button",null,"Fermer ×",dh);
+  const tabs=E("nav",null,null,dialog),pre=E("pre",null,null,dialog),detail=E("p",null,null,dialog);
+  const listings=[
+    ["Phase 1",`D = banque fixe de Q observations ; initialiser le routeur ψ
+pour t = 0, …, S1 :                 # S = S1 + 1 pas réseau
+    logλ = log_softmax(routeur_logits(D ; ψ), axe=têtes)
+    λ = exp(logλ)
+    sans gradient :
+        C[i,k] = somme_j λ[i,j]^2 + 1 − 2 λ[i,k]
+        T = Sinkhorn(C, ε, a=1/Q, b=1/K, I=100)
+        q = Q * T                  # ligne de somme ≈ 1
+    CE = −moyenne_i somme_k q[i,k] * logλ[i,k]
+    λbar = moyenne_i λ[i,:]
+    U = moyenne_k (λbar[k] − 1/K)^2
+    perte = CE + aU * U
+    zéro_grad ; rétropropager(perte) ; Adam.step(ψ)
+    # Un seul pas réseau ; recalculer les cibles au tour suivant.`,
+    ""],
+    ["Sinkhorn classique",`a[i] = 1/Q ; b[k] = 1/K             # masses prescrites
+G[i,k] = exp(−C[i,k] / ε)
+u = vecteur_de_uns(Q) ; v = vecteur_de_uns(K)
+répéter I fois :
+    d[i] = somme_k G[i,k] * v[k]    # produit matrice-vecteur Gv
+    u[i] = a[i] / d[i]              # Q divisions scalaires
+    e[k] = somme_i G[i,k] * u[i]    # produit Gᵀu, NOUVEAU u
+    v[k] = b[k] / e[k]              # K divisions scalaires
+T[i,k] = u[i] * G[i,k] * v[k]
+résidu_lignes = max_i |somme_k T[i,k] − a[i]| / a[i]
+résidu_cols   = max_k |somme_i T[i,k] − b[k]| / b[k]`,
+    "a fixe la masse de chaque observation ; b fixe celle de chaque tête. Les facteurs u et v ajustent les lignes et les colonnes du plan. Temps : O(IQK) ; mémoire : O(QK)."]
+  ];
+  const tabButtons=listings.map(([title],i)=>{
+    const b=E("button",null,title,tabs);b.addEventListener("click",()=>selectTab(i));return b;
+  });
+  function selectTab(i){tabButtons.forEach((b,j)=>b.setAttribute("aria-pressed",String(i===j)));pre.textContent=listings[i][1];detail.textContent=listings[i][2];detail.hidden=!listings[i][2];}
+  selectTab(0);
+  code.addEventListener("click",()=>{stopReplay();dialog.showModal();});
+  close.addEventListener("click",()=>dialog.close());
+  dialog.addEventListener("keydown",ev=>ev.stopPropagation());
+  dialog.addEventListener("click",ev=>ev.stopPropagation());
+  dialog.addEventListener("touchend",ev=>ev.stopPropagation());
+  let state=0,raf=0,current=LAMBDA.map(r=>r.slice());
+  const paint=W=>{
+    current=W;
+    W.forEach((r,i)=>lambdaDots[i].setAttribute("transform",`translate(${P.xy(r).join(" ")})`));
+    const [mx,my]=P.xy(mean(W));
+    bary.setAttribute("transform",`translate(${mx} ${my})`);
+    meanGap.setAttribute("x2",mx);meanGap.setAttribute("y2",my);
+  };
+  const descriptions=[
+    ["Prédictions actuelles","Le nuage représente les sorties du routeur. Il favorise H₀. L’étoile indique le quota recherché : un quart du poids total pour chaque tête."],
+    ["Distances aux sommets","Cᵢₖ = ‖λᵢ − eₖ‖² mesure la distance au carré entre la prédiction i et le sommet k. Les quatre sommets sont fixes."],
+    ["Noyau de Gibbs","Gᵢₖ = exp(−Cᵢₖ/ε) donne davantage de poids aux faibles coûts. Sinkhorn ajuste ensuite les masses pour respecter les quotas."],
+    ["Ajuster les lignes","u = a ⊘ (Gv) donne une masse de 1/8 à chacune des huit observations. L’étape suivante règle la masse reçue par les têtes."],
+    ["Ajuster les colonnes","v = b ⊘ (Gᵀu) donne une masse de 1/4 à chaque tête. On alterne les deux opérations jusqu’à satisfaire les deux marges."],
+    ["Après 100 tours internes","Le plan T respecte les deux marges à la précision affichée. Les sorties λ restent fixes pendant le calcul du plan."],
+    ["De la masse T à la cible q","qᵢₖ = Q Tᵢₖ transforme chaque ligne en probabilités. La moyenne des cibles est au centre du simplexe ; la moyenne des prédictions reste décalée vers H₀."],
+    ["Apprendre les cibles et équilibrer l’usage","La CE rapproche chaque prédiction de sa cible. U renforce la correction des erreurs qui favorisent la même tête sur plusieurs observations."],
+    ["Un pas Adam","Adam met à jour les poids de routage à partir de CE + aᵤU. Au tour suivant, les nouvelles prédictions servent à recalculer les cibles."],
+    ["À l’équilibre","Lorsque la moyenne atteint le quota, U = 0 et ∇ψU = 0."]
+  ];
+  const activePhase=[0,1,2,2,2,2,3,4,5,4],activeSink=[-1,-1,0,1,2,3,-1,-1,-1,-1];
+  const matrixAt=k=>snapshots[k<3?0:k===3?1:k===4?2:3];
+  function render(k,instant){
+    state=k;cancelAnimationFrame(raf);
+    count.textContent=`${k+1}/${descriptions.length} · ${descriptions[k][0]}`;
+    story.textContent=descriptions[k][1];back.disabled=k===0;forward.disabled=k===descriptions.length-1;
+    alg.forEach((el,i)=>el.classList.toggle("on",i===activePhase[k]));
+    sk.forEach((el,i)=>el.classList.toggle("on",i===activeSink[k]));
+    const showQ=k>=6;
+    meanGap.style.visibility=k>=7?"visible":"hidden";
+    qpoints.style.visibility=showQ?"visible":"hidden";ghosts.style.visibility=k===8?"visible":"hidden";
+    paths.replaceChildren();
+    if(showQ&&k<9)LAMBDA.forEach((r,i)=>{
+      const [x,y]=P.xy(r),[xx,yy]=P.xy(targets[i]);
+      S("line",{x1:x,y1:y,x2:xx,y2:yy,stroke:col.prior,"stroke-width":1.5,"stroke-dasharray":"6 3 1 3"},paths);
+    });
+    const W=k===8?updated:k===9?targets:LAMBDA;
+    const start=current.map(r=>r.slice());
+    if(instant||REDUCED)paint(W);
+    else {const t0=performance.now();const tick=now=>{const t=Math.min(1,(now-t0)/750);paint(W.map((r,i)=>lerpW(start[i],r,easeIO(t))));if(t<1)raf=requestAnimationFrame(tick);};raf=requestAnimationFrame(tick);}
+    const A=matrixAt(k),display=k>=6?targets:A,row=A.map(r=>r.reduce((s,v)=>s+v,0)),cs=Array.from({length:K},(_,j)=>A.reduce((s,r)=>s+r[j],0));
+    matCaption.textContent=k<2?"Matrice des coûts C":k>=6?"Cibles q = 8T":"Masses "+(k===2?"G":"T");
+    const values=k<2?COST:display;
+    cells.forEach((r,i)=>{
+      r.forEach((cell,j)=>{const v=j<K?values[i][j]:values[i].reduce((s,x)=>s+x,0);cell.textContent=v.toFixed(3);
+        cell.style.background=j<K?`rgba(99,0,60,${Math.min(.5,v*.6)})`:k===3||k>=5?"#FEBC1830":"#fff";
+        cell.style.fontWeight=j===K&&(k===3||k>=5)?"750":"";});
+    });
+    sumCells.forEach((c,j)=>{
+      c.textContent=j<K?values.reduce((s,r)=>s+r[j],0).toFixed(3):"";
+      c.style.background=j<K&&k>=4?"#FEBC1830":"";
+    });
+    residual.textContent=k<3?"Matrice 8 × 4 ; Σ ligne/colonne sans contrainte à ce stade.":"";
+    const mu=mean(W);
+    metrics.innerHTML=`<span style="text-decoration:overline">λ</span> = (${mu.map(v=>v.toFixed(3)).join(" ; ")}) U = ${util(W).toFixed(5)}`+
+      (k===8?`<br>Même pas sans U : écart ${(100*deviation(without)).toFixed(2)} points.`:"");
+    label.textContent=k===9?"λ = q : la moyenne atteint le centre du simplexe.":k===8?"Adam : α = 0,1 · β₁ = 0,9 · β₂ = 0,999":"Sinkhorn ajuste T à prédictions λ fixes.";
+  }
+  function move(delta){stopReplay();deck.step=Math.max(0,Math.min(descriptions.length-1,state+delta));applyStep(true);updateChrome();}
+  back.addEventListener("click",()=>move(-1));forward.addEventListener("click",()=>move(1));
+  reset.addEventListener("click",()=>{stopReplay();deck.step=0;applyStep(false);updateChrome();});
+  toolbar.addEventListener("keydown",ev=>{if(ev.key==="ArrowRight"||ev.key==="ArrowLeft"){ev.preventDefault();ev.stopPropagation();move(ev.key==="ArrowRight"?1:-1);}});
+  return{steps:descriptions.length-1,go:render};
+};
+ANIM.bkOtBakeries=host=>{
+  host.classList.add("p1lab");
+  // Paris-Saclay roles: sources = ours (prune, circle), targets = baseline (blue, square),
+  // optimal plan = ours solid, greedy = secondary long-dash, highlight = amber.
+  const col={ours:"#63003C",baseline:"#004E7D",prior:"#0094B5",secondary:"#7C878F",highlight:"#FEBC18",ink:"#313E48",line:"#D5DADF"};
+  const fr=(v,d=1)=>v.toFixed(d).replace(".",",");
+  const bak=[{n:"B1",km:[1.0,1.0],m:30,l:[-16,30,"end"]},{n:"B2",km:[3.0,3.2],m:50,l:[0,-24,"middle"]},{n:"B3",km:[5.2,1.4],m:20,l:[0,34,"middle"]}];
+  const caf=[{n:"C1",km:[0.6,3.0],m:25,l:[0,-22,"middle"]},{n:"C2",km:[2.2,0.4],m:25,l:[24,6,"start"]},{n:"C3",km:[4.2,3.6],m:30,l:[-22,6,"end"]},{n:"C4",km:[5.6,3.0],m:20,l:[0,-22,"middle"]}];
+  const px=([x,y])=>[50+95*x,392-95*y];
+  const a=bak.map(b=>b.m),b=caf.map(c=>c.m),m=a.length,n=b.length;
+  const C=bak.map(B=>caf.map(F=>Math.hypot(B.km[0]-F.km[0],B.km[1]-F.km[1])));
+  // Exact LP optimum (verified offline with scipy.optimize.linprog / HiGHS).
+  const Topt=[[5,25,0,0],[20,0,30,0],[0,0,0,20]];
+  const greedy=C.map((r,i)=>{const j=r.indexOf(Math.min(...r));return r.map((_,k)=>k===j?a[i]:0);});
+
+  const toolbar=E("div","p1toolbar",null,host);
+  const count=E("span","p1count","",toolbar);
+  const back=E("button",null,"← Étape",toolbar),forward=E("button",null,"Étape →",toolbar);
+  const reset=E("button",null,"Recommencer",toolbar),ret=E("button",null,"Retour à l’exposé",toolbar);
+  ret.addEventListener("click",()=>goTo(SLIDES.findIndex(s=>s.anim==="otmath")));
+  const columns=E("div","otcolumns",null,host);
+  const left=E("div","p1panel",null,columns),right=E("div","p1panel",null,columns);
+  E("h3",null,"Carte : 3 boulangeries, 4 cafés",left);
+  const svg=S("svg",{viewBox:"0 0 640 400",class:"otmap",role:"img","aria-label":"Carte des boulangeries, des cafés et des flux de croissants"},left);
+  const defs=S("defs",null,svg);
+  ["ours","secondary"].forEach(r=>{const mk=S("marker",{id:"otarrow-"+r,viewBox:"0 0 10 10",refX:8,refY:5,markerWidth:4,markerHeight:4,orient:"auto-start-reverse"},defs);S("path",{d:"M0 0 L10 5 L0 10 Z",fill:col[r]},mk);});
+  for(let x=0;x<=6;x++)S("line",{x1:50+95*x,y1:20,x2:50+95*x,y2:392,stroke:col.line,"stroke-width":1},svg);
+  for(let y=0;y<=3;y++)S("line",{x1:50,y1:392-95*y-12,x2:620,y2:392-95*y-12,stroke:col.line,"stroke-width":1},svg);
+  const scaleBar=S("g",{transform:"translate(470 388)"},svg);S("line",{x1:0,y1:0,x2:95,y2:0,stroke:col.ink,"stroke-width":2},scaleBar);
+  const sbt=S("text",{x:47,y:-5,"font-size":12,fill:col.ink,"text-anchor":"middle"},scaleBar);sbt.textContent="1 km";
+  const costLines=S("g",null,svg),flows=S("g",null,svg),nodes=S("g",null,svg),flowLabels=S("g",null,svg);
+  const halo={stroke:"#fff","stroke-width":4,"paint-order":"stroke","stroke-linejoin":"round"};
+  const node=(it,kind)=>{const [x,y]=px(it.km);
+    if(kind==="bak")S("circle",{cx:x,cy:y,r:13,fill:col.ours,stroke:"#fff","stroke-width":2},nodes);
+    else S("rect",{x:x-12,y:y-12,width:24,height:24,fill:"#fff",stroke:col.baseline,"stroke-width":3},nodes);
+    const t=S("text",{x:x+it.l[0],y:y+it.l[1],"font-size":17,"font-weight":750,fill:kind==="bak"?col.ours:col.baseline,"text-anchor":it.l[2],...halo},nodes);
+    t.textContent=`${it.n} · ${it.m}`;};
+  bak.forEach(it=>node(it,"bak"));caf.forEach(it=>node(it,"caf"));
+  bak.forEach((B,i)=>caf.forEach((F,j)=>{const [x1,y1]=px(B.km),[x2,y2]=px(F.km);S("line",{x1,y1,x2,y2,stroke:col.secondary,"stroke-width":1,"stroke-dasharray":"2 4","stroke-opacity":.7},costLines);}));
+  const costLabels=S("g",null,svg);
+  bak.forEach((B,i)=>caf.forEach((F,j)=>{const [x1,y1]=px(B.km),[x2,y2]=px(F.km);
+    const t=S("text",{x:x1+(x2-x1)*.42,y:y1+(y2-y1)*.42+4,"font-size":12,fill:col.secondary,"text-anchor":"middle",...halo},costLabels);t.textContent=fr(C[i][j],2);}));
+  const drawFlows=(T,role)=>{
+    flows.replaceChildren();flowLabels.replaceChildren();
+    const dash={ours:null,secondary:"12 6"}[role];
+    T.forEach((r,i)=>r.forEach((x,j)=>{if(x<0.5)return;
+      const [x1,y1]=px(bak[i].km),[x2,y2]=px(caf[j].km),L=Math.hypot(x2-x1,y2-y1),ux=(x2-x1)/L,uy=(y2-y1)/L;
+      const w=1.5+x/4;
+      const ln=S("line",{x1:x1+ux*15,y1:y1+uy*15,x2:x2-ux*(16+w),y2:y2-uy*(16+w),stroke:col[role],"stroke-width":w,"stroke-linecap":"butt","marker-end":`url(#otarrow-${role})`,"stroke-opacity":.85},flows);
+      if(dash)ln.setAttribute("stroke-dasharray",dash);
+      const t=S("text",{x:(x1+x2)/2-uy*14,y:(y1+y2)/2+ux*14+5,"font-size":15,"font-weight":750,fill:col[role],"text-anchor":"middle",...halo},flowLabels);
+      t.textContent=fr(x,Math.abs(x-Math.round(x))<0.05?0:1);}));};
+  const legend=E("div","p1legend",null,left);
+  const legIcon=(kind,item)=>{const sv=S("svg",{viewBox:"0 0 30 20"},item);sv.style.width="30px";
+    if(kind==="bak")S("circle",{cx:15,cy:10,r:7,fill:col.ours},sv);
+    else if(kind==="caf")S("rect",{x:8,y:3,width:14,height:14,fill:"#fff",stroke:col.baseline,"stroke-width":2.5},sv);
+    else S("line",{x1:2,y1:10,x2:28,y2:10,stroke:col[kind],"stroke-width":3.5,"stroke-dasharray":{ours:"",secondary:"8 4"}[kind]},sv);};
+  [["bak","boulangerie · production aᵢ"],["caf","café · demande bⱼ"],["ours","plan optimal"],["secondary","glouton"]].forEach(([k,t])=>{const it=E("span",null,null,legend);legIcon(k,it);E("span",null,t,it);});
+
+  E("h3",null,"Formulation",right);
+  const form=E("div","otform","",right);
+  const table=E("table","p1matrix otmatrix",null,right),cap=E("caption",null,"",table);
+  const head=E("thead",null,null,table),body=E("tbody",null,null,table);
+  const story=E("div","p1story",null,host);story.setAttribute("aria-live","polite");
+
+  const steps=[
+    ["Le problème","Chaque matin, trois boulangeries produisent 30, 50 et 20 croissants ; quatre cafés en demandent 25, 25, 30 et 20. L’offre totale égale la demande totale : 100 croissants."],
+    ["La distance","Cᵢⱼ est la distance en km entre la boulangerie i et le café j. Un plan se juge à la distance totale parcourue par les croissants : Σ croissants × km."],
+    ["Décider localement ne suffit pas","Si chaque boulangerie livre tout au café le plus proche, C1 ne reçoit rien et C3 reçoit 50 croissants pour 30 demandés. Respecter les demandes exige une décision globale."],
+    ["Kantorovich : on peut fractionner","Monge imposait une seule destination par boulangerie : impossible ici, car B2 produit 50 et aucun café n’en demande 50. Kantorovich autorise le partage : Tᵢⱼ croissants vont de i à j."],
+    ["Le plan optimal","B1 envoie 25 croissants à C2, son café le plus proche, et seulement 5 à C1. B2 complète C1 avec 20 et sert C3 avec 30. B3 sert C4. Toutes les demandes sont satisfaites et la distance totale parcourue, 162,8 croissants·km, est la plus petite possible."]
+  ];
+  const forms=[
+    "Offre : a = (30, 50, 20)<br>Demande : b = (25, 25, 30, 20)<br>Σ aᵢ = Σ bⱼ = 100",
+    "Cᵢⱼ = ‖xᵢ − yⱼ‖ (km)<br>Distance totale d’un plan : Σᵢⱼ Cᵢⱼ Tᵢⱼ",
+    "Chaque i choisit argminⱼ Cᵢⱼ<br>Colonnes obtenues : (0, 30, 50, 20) ≠ b",
+    "<b>min</b><sub>T ≥ 0</sub> Σᵢⱼ Cᵢⱼ Tᵢⱼ<br>sous Σⱼ Tᵢⱼ = aᵢ (chaque boulangerie vide son stock)<br>et Σᵢ Tᵢⱼ = bⱼ (chaque café est servi)",
+    "Distance totale minimale : <b>162,8</b> croissants·km<br>Toutes les lignes et colonnes sont respectées ✓"
+  ];
+  let state=0;
+  const fillTable=(rows,opts={})=>{
+    cap.textContent=opts.caption;
+    head.innerHTML="<tr><th></th>"+caf.map(c=>`<th>${c.n}</th>`).join("")+`<th>${opts.rowHead||"Σ"}</th></tr>`;
+    body.replaceChildren();
+    rows.forEach((r,i)=>{const tr=E("tr",null,null,body);E("th",null,bak[i].n,tr);
+      r.forEach((v,j)=>{const td=E("td",null,typeof v==="string"?v:fr(v,opts.d??1),tr);
+        if(opts.mark&&opts.mark[i][j])td.style.background="#FEBC1840";
+        else if(typeof v==="number"&&opts.shade)td.style.background=`rgba(99,0,60,${Math.min(.45,v/opts.shade)})`;});
+      const last=E("td",null,opts.rowVals[i],tr);last.style.fontWeight="750";});
+    const tr=E("tr",null,null,body);E("th",null,opts.colHead||"Σ",tr);
+    opts.colVals.forEach(v=>{const th=E("th",null,v,tr);th.style.fontWeight="750";});E("th",null,opts.corner||"",tr);};
+  const sumsCheck=(T,d=0)=>({rowVals:T.map((r,i)=>{const s=r.reduce((x,y)=>x+y,0);return fr(s,d)+(Math.abs(s-a[i])<.01?" ✓":" ✗");}),
+    colVals:b.map((bj,j)=>{const s=T.reduce((x,r)=>x+r[j],0);return fr(s,d)+(Math.abs(s-bj)<.01?" ✓":" ✗");})});
+  function render(k,instant){
+    state=k;
+    count.textContent=`${k+1}/${steps.length} · ${steps[k][0]}`;
+    story.textContent=steps[k][1];back.disabled=k===0;forward.disabled=k===steps.length-1;
+    costLines.style.visibility=k===1?"visible":"hidden";costLabels.style.visibility=k===1?"visible":"hidden";
+    if(k===2)drawFlows(greedy,"secondary");
+    else if(k>=4)drawFlows(Topt,"ours");
+    else drawFlows([[0,0,0,0],[0,0,0,0],[0,0,0,0]],"ours");
+    form.innerHTML=forms[k];
+    if(k===0)fillTable(a.map(()=>b.map(()=>"·")),{caption:"Plan T à trouver",rowHead:"aᵢ",colHead:"bⱼ",rowVals:a.map(String),colVals:b.map(String)});
+    else if(k===1)fillTable(C,{caption:"Distances Cᵢⱼ (km)",d:2,rowHead:"aᵢ",colHead:"bⱼ",rowVals:a.map(String),colVals:b.map(String),mark:C.map(r=>r.map(c=>c===Math.min(...r)))});
+    else if(k===2)fillTable(greedy,{caption:"Plan glouton (au plus proche)",d:0,shade:110,...sumsCheck(greedy)});
+    else if(k===3)fillTable(a.map((_,i)=>b.map((_,j)=>`T${"₁₂₃"[i]}${"₁₂₃₄"[j]}`)),{caption:"Inconnues Tᵢⱼ ≥ 0",rowHead:"= aᵢ",colHead:"= bⱼ",rowVals:a.map(String),colVals:b.map(String)});
+    else fillTable(Topt,{caption:"Plan optimal T* (croissants)",d:0,shade:110,...sumsCheck(Topt)});
+  }
+  function move(delta){deck.step=Math.max(0,Math.min(steps.length-1,state+delta));applyStep(true);updateChrome();}
+  back.addEventListener("click",ev=>{ev.stopPropagation();move(-1);});forward.addEventListener("click",ev=>{ev.stopPropagation();move(1);});
+  reset.addEventListener("click",ev=>{ev.stopPropagation();deck.step=0;applyStep(false);updateChrome();});
+  ret.addEventListener("click",ev=>ev.stopPropagation());
+  return{steps:steps.length-1,go:render};
+};
 const stage=document.getElementById("stage");
 const deck={i:0,step:0};
 let replayTimer=null;
@@ -6915,6 +7332,7 @@ function buildAll(){
   SLIDES.length=0;out.forEach(s=>SLIDES.push(s));
   SLIDES.forEach((s,idx)=>{
     const sec=E("section","slide");sec.dataset.i=idx;
+    if(s.anim==="bkPhase1Defense"||s.anim==="bkOtBakeries")sec.classList.add("phase1slide");
     if(s.layout==="section"){
       sec.classList.add("secslide");
       sec.appendChild(frieze(true));
@@ -6934,6 +7352,16 @@ function buildAll(){
       const kick=s.kick||STORY_KICK[s.anim];
       if(kick)E("div","kicker",kick,hd);
       E("h1","title",s.title,hd);
+      if(s.anim==="otmath"){
+        const detail=E("button",null,"Exemple",hd);
+        detail.style.cssText="font:inherit;font-size:13px;position:absolute;right:0;bottom:0;padding:3px 8px;background:#fff;color:#63003C;border:1px solid #63003C;border-radius:6px;cursor:pointer";
+        detail.addEventListener("click",ev=>{ev.stopPropagation();goTo(SLIDES.findIndex(x=>x.anim==="bkOtBakeries"));});
+      }
+      if(s.anim==="train"){
+        const detail=E("button",null,"Details phase 1",hd);
+        detail.style.cssText="font:inherit;font-size:16px;position:absolute;right:0;bottom:0;padding:5px 10px;background:#fff;color:#63003C;border:1px solid #63003C;border-radius:6px;cursor:pointer";
+        detail.addEventListener("click",()=>goTo(SLIDES.findIndex(x=>x.anim==="bkPhase1Defense")));
+      }
     }
     sec.appendChild(frieze());
     const viz=E("div","viz"+(s.layout==="title"?" viz-plain":""),null,sec);
@@ -7142,6 +7570,8 @@ buildAll();
 computeMain();
 enter();
 fit();
+if(location.hash==="#phase1-defense")goTo(SLIDES.findIndex(s=>s.anim==="bkPhase1Defense"));
+if(location.hash==="#ot-boulangeries")goTo(SLIDES.findIndex(s=>s.anim==="bkOtBakeries"));
 </script>
 </body>
 </html>
