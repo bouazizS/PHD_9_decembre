@@ -9200,6 +9200,109 @@ const SPEC=[
  ["thanks",{sec:"G",layout:"title",time:25,first:false,
   notes:N("Thank you for listening. I’d be happy to take questions about the benchmark, the model or what we would need to test before deploying it.")}]
 ];
+const phase1Translations=[
+ ["← Étape","← Step"],["Étape →","Step →"],["Recommencer","Restart"],
+ ["Retour à la présentation","Return to presentation"],
+ ["1 · Les poids dans le simplexe","1 · Router weights in the simplex"],
+ ["Chaque point représente les quatre poids d’une observation.","Each point represents an observation's four weights."],
+ ["Prédictions et cibles dans le simplexe à quatre sommets","Predictions and targets in the four-vertex simplex"],
+ ["λ : prédiction","λ: prediction"],["q : cible","q: target"],["moyenne de λ","mean of λ"],
+ ["quota : ¼ par tête","quota: ¼ per head"],
+ ["2 · Phase 1 (boucle extérieure)","2 · Phase 1 (outer loop)"],
+ ["Prédire λᵢ = rψ(sᵢ) sur la banque fixe.","Predict λᵢ = rψ(sᵢ) on the fixed observation bank."],
+ ["Coûts Cᵢₖ = ‖λᵢ − eₖ‖².","Cost Cᵢₖ = ‖λᵢ − eₖ‖²."],
+ ["Sinkhorn : calculer le plan T.","Sinkhorn: compute transport plan T."],
+ ["Cibles qᵢ = Q Tᵢ, sans propagation du gradient.","Targets qᵢ = Q Tᵢ, with gradients stopped."],
+ ["Minimiser CE(q, λ) + aᵤ U(λ).","Minimize CE(q, λ) + aᵤ U(λ)."],
+ ["Mettre à jour","Update"],["puis revenir à 1.","then return to step 1."],
+ ["moyenne des prédictions","mean of predictions"],
+ ["Paramètres entraînés : routeur ψ.","Trained parameters: router ψ."],
+ ["Cibles q maintenues constantes pendant la mise à jour.","Targets q are kept constant during the update."],
+ ["3 · Sinkhorn (boucle intérieure)","3 · Sinkhorn (inner loop)"],
+ ["régler les lignes","scale the rows"],["régler les colonnes","scale the columns"],
+ ["u ← a ⊘ (Gv) : scale the rows","u ← a ⊘ (Gv): scale the rows"],
+ ["v ← b ⊘ (Gᵀu) : scale the columns","v ← b ⊘ (Gᵀu): scale the columns"],
+ ["Répéter 100 tours : T ≈ T*","Repeat for 100 iterations: T ≈ T*"],
+ ["sous Σₖ Tᵢₖ = aᵢ = 1/Q, Σᵢ Tᵢₖ = bₖ = 1/K","subject to Σₖ Tᵢₖ = aᵢ = 1/Q, Σᵢ Tᵢₖ = bₖ = 1/K"],
+ ["avec U = diag(u), V = diag(v)","with U = diag(u), V = diag(v)"],
+ ["⊘ : division scalaire","⊘: elementwise division"],
+ ["Afficher les pseudo-codes","Show pseudocode"],
+ ["Pseudo-codes de la phase 1 et de Sinkhorn","Phase 1 and Sinkhorn pseudocode"],
+ ["Pseudo-codes","Pseudocode"],["Fermer ×","Close ×"],
+ ["Sinkhorn classique","Standard Sinkhorn"],
+ ["Σ ligne","Row sum"],["Σ col.","Col. sum"],
+ ["Matrice des coûts C","Cost matrix C"],["Cibles q = 8T","Targets q = 8T"],
+ ["Matrice 8 × 4, Row sum/colonne sans contrainte à ce stade.","8 × 4 matrix. Row and column sums are unconstrained at this stage."],
+ ["Masses ","Transport masses "],
+ ["Matrice 8 × 4, Σ ligne/colonne sans contrainte à ce stade.","8 × 4 matrix. Row and column sums are unconstrained at this stage."],
+ ["Cas idéal : si λ = q, la moyenne atteint le quota.","Ideal case: if λ = q, the mean reaches the quota."],
+ ["Prédictions avant mise à jour du routeur.","Predictions before the router update."],
+ ["Sinkhorn ajuste T à prédictions λ fixes.","Sinkhorn adjusts T while predictions λ remain fixed."],
+ ["Prédictions actuelles","Current predictions"],
+ ["Le nuage représente les sorties du routeur. Il favorise H₀. L’étoile indique le quota recherché : un quart du poids total pour chaque tête.","The points show the router outputs. They favor H₀. The star marks the target quota: one quarter of total weight for each head."],
+ ["Distances aux sommets","Distances to simplex vertices"],
+ ["Cᵢₖ = ‖λᵢ − eₖ‖² mesure la distance au carré entre la prédiction i et le sommet k. Les quatre sommets sont fixes.","Cᵢₖ = ‖λᵢ − eₖ‖² is the squared distance between prediction i and vertex k. The four vertices are fixed."],
+ ["Noyau de Gibbs","Gibbs kernel"],
+ ["Gᵢₖ = exp(−Cᵢₖ/ε) donne davantage de poids aux faibles coûts. Sinkhorn ajuste ensuite les masses pour respecter les quotas.","Gᵢₖ = exp(−Cᵢₖ/ε) gives more weight to low costs. Sinkhorn then adjusts the masses to meet the quotas."],
+ ["Ajuster les lignes","Scale the rows"],
+ ["u = a ⊘ (Gv) donne une masse de 1/8 à chacune des huit observations. L’étape suivante règle la masse reçue par les têtes.","u = a ⊘ (Gv) assigns mass 1/8 to each of the eight observations. The next step adjusts the mass received by each head."],
+ ["Ajuster les colonnes","Scale the columns"],
+ ["v = b ⊘ (Gᵀu) donne une masse de 1/4 à chaque tête. On alterne les deux opérations jusqu’à satisfaire les deux marges.","v = b ⊘ (Gᵀu) assigns mass 1/4 to each head. Alternate the two operations until both marginals are satisfied."],
+ ["Après 100 tours internes","After 100 inner iterations"],
+ ["Le plan T respecte les deux marges à la précision affichée. Les sorties λ restent fixes pendant le calcul du plan.","Plan T satisfies both marginals to the displayed precision. Outputs λ remain fixed while the plan is computed."],
+ ["De la masse T à la cible q","From transport mass T to target q"],
+ ["qᵢₖ = Q Tᵢₖ transforme chaque ligne en probabilités. La moyenne des cibles est au centre du simplexe, mais la moyenne des prédictions reste décalée vers H₀.","qᵢₖ = Q Tᵢₖ converts each row into probabilities. The mean target is at the simplex center, while mean predictions remain shifted toward H₀."],
+ ["Apprendre les cibles et équilibrer l’usage","Learn the targets and balance usage"],
+ ["La CE rapproche chaque prédiction de sa cible. U renforce la correction des erreurs qui favorisent la même tête sur plusieurs observations.","Cross entropy pulls each prediction toward its target. U penalizes errors that favor the same head across several observations."],
+ ["Mise à jour du routeur","Update the router"],
+ ["La perte CE + aᵤU sert à mettre à jour le routeur. La figure montre les prédictions avant cette mise à jour. Les cibles sont recalculées au tour suivant.","Loss CE + aᵤU updates the router. The figure shows predictions before this update. Targets are recomputed on the next step."],
+ ["Cas idéal","Ideal case"],
+ ["Si les prédictions correspondent exactement aux cibles équilibrées, U = 0.","If predictions exactly match the balanced targets, U = 0."],
+ ["Sinkhorn : O(IQK)","Sinkhorn: O(IQK)"],
+ ["en temps · O(QK) en mémoire"," time · O(QK) in memory"],
+ ["D = banque fixe de Q observations","D = fixed bank of Q observations"],
+ ["initialiser le routeur ψ","initialize router ψ"],
+ ["pour t = 0, …, S1 :","for t = 0, …, S1:"],
+ ["pas réseau","network steps"],["axe=têtes","axis=heads"],["sans gradient","without gradients"],
+ ["without gradients :","without gradients:"],["routeur_logits","router_logits"],
+ ["somme_j","sum_j"],["ligne de somme ≈ 1","row sum ≈ 1"],
+ ["moyenne_i","mean_i"],["somme_k","sum_k"],["somme_i","sum_i"],["moyenne_k","mean_k"],
+ ["perte =","loss ="],["zéro_grad()","zero_grad()"],
+ ["rétropropager(perte)","backpropagate(loss)"],
+ ["optimiser.mettre_à_jour(ψ)","optimizer.step(ψ)"],
+ ["Un seul network steps, puis recalculer les cibles au tour suivant.","One network step only, then recompute targets on the next iteration."],
+ ["masses prescrites","prescribed marginals"],["répéter I fois","repeat I times"],
+ ["repeat I times :","repeat I times:"],["vecteur_de_uns","ones"],
+ ["produit matrice-vecteur Gv","matrix-vector product Gv"],
+ ["Q divisions scalaires","Q scalar divisions"],
+ ["produit Gᵀu, NOUVEAU u","product Gᵀu using updated u"],
+ ["K divisions scalaires","K scalar divisions"],
+ ["résidu_lignes","row_residual"],["résidu_cols","column_residual"],
+ ["a fixe la masse de chaque observation, b fixe celle de chaque tête. Les facteurs u et v ajustent les lignes et les colonnes du plan. Temps : O(IQK), mémoire : O(QK).","a sets the mass of each observation and b sets the mass of each head. Factors u and v adjust the plan rows and columns. Time: O(IQK), memory: O(QK)."]
+];
+const translatePhase1Text=host=>{
+ const walker=document.createTreeWalker(host,NodeFilter.SHOW_TEXT);
+ let node;
+ while((node=walker.nextNode())){
+  let text=node.nodeValue;
+  for(const [from,to] of phase1Translations)text=text.split(from).join(to);
+  if(text!==node.nodeValue)node.nodeValue=text;
+ }
+ [host,...host.querySelectorAll("*")].forEach(el=>["title","aria-label"].forEach(attr=>{
+  if(!el.hasAttribute(attr))return;
+  let text=el.getAttribute(attr);
+  for(const [from,to] of phase1Translations)text=text.split(from).join(to);
+  if(text!==el.getAttribute(attr))el.setAttribute(attr,text);
+ }));
+};
+const originalPhase1Defense=ANIM.bkPhase1Defense;
+ANIM.bkPhase1Defense=host=>{
+ const scene=originalPhase1Defense(host);
+ const translate=()=>translatePhase1Text(host);
+ translate();
+ host.querySelectorAll(".p1code nav button").forEach(button=>button.addEventListener("click",translate));
+ return Object.assign({},scene,{go:(step,instant)=>{const result=scene.go(step,instant);translate();return result;}});
+};
 const BACKUP=[
  ["mcBkHyper",{title:"Backup: architecture and training settings",kick:"Backup"}],
  ["mcRouting",{title:"Backup: what the router learns from the data",kick:"Backup",
@@ -9213,6 +9316,8 @@ const BACKUP=[
    notes:"This is an illustrative toy example, not measured data. [Click 1] Soft K means assigns each state across several centroids, while group sizes remain free. [Click 2] Requiring equal mass for each group turns the assignment into entropic optimal transport, solved by Sinkhorn. [Click 3] SWARM defines the cost in router output space, with centroids still learned. [Click 4] In SWARM phase 1, centroids are fixed at the simplex vertices. This avoids learning centroids. The slide does not claim that this is better than an iterative balanced K means control under a matched setup."}],
  ["bkRoutingPedagogy",{title:"Appendix: Self supervised partitioning of the latent space",kick:"Backup",
    notes:"This is a pedagogical diagram, not a measurement of latent activations. It shows the observation summary passing through an encoder into a latent representation, then through the router to produce policy weights. [Click 1] A confident routing decision is close to a simplex vertex. [Click 2] Sinkhorn builds batch targets from current predictions and costs under balance constraints. These are not simply the nearest vertices. [Click 3] Cross entropy trains the router and encoder. [Click 4] Without balancing, all observations could collapse onto one head. [Click 5] The balance applies across target assignments in a batch, not to every individual prediction. In the manuscript, the final phase 1 assignments cover all four heads across 27 contexts. The plotted latent separation is illustrative, not guaranteed."}],
+ ["bkPhase1Defense",{title:"Phase 1: from transport masses to router predictions",kick:"Full phase 1 training loop",
+   notes:"Technical appendix. Use the arrow buttons to step through the slide. The ⌘ button opens the phase 1 and Sinkhorn pseudocode. Source: final manuscript, equations 5.8 to 5.11, Algorithm 1 on page 67, and Appendix B.1. The 100 iterations are internal to Sinkhorn. Each outer iteration updates the router. The example uses eight observations and four heads. Targets q are held fixed during each router update. The squared cost is Cᵢₖ = ‖λᵢ − eₖ‖². Sinkhorn targets q = QT are detached, then recomputed on the next outer step. Factors u and v rescale the rows and columns of G to satisfy the prescribed marginals. If λ equals q, mean predictions match the quota, U is zero, and its gradient is zero. This is an ideal case, not a guarantee. Ablation B.5: removing U increases unseen context J from 1.0641 to 1.0803."}],
  ["otmath",{kick:"Backup",title:"Optimal transport: router outputs → vertices",refs:["cuturi","swav"]}],
  ["bkEnergy",{}],
  ["bkDepthBottom",{notes:"[Click] Depth counts the longest chain of precedence edges from a source task. [Click] Bottom level measures the largest amount of work remaining along a path through a task, including the task itself. [Click] Here t2 and t3 have the same depth, but delaying t2 delays the critical path."}]
